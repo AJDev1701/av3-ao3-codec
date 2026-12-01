@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-Set-Location "D:\workspace\av3-ao3-codec"
+Set-Location $PSScriptRoot
 
 # 1. Write ao3_codec.py (v1.0.2 - recursive validation)
 $codec = @'
@@ -140,7 +140,7 @@ Write-Host "[1] ao3_codec.py written"
 $stage = @'
 # stage_repo.ps1 v1.0.2 -- relative path manifest
 $ErrorActionPreference = "Stop"
-Set-Location "D:\workspace\av3-ao3-codec"
+Set-Location $PSScriptRoot
 Write-Host "[*] Running codec self-test..."
 python ao3_codec.py
 if ($LASTEXITCODE -ne 0) { Write-Error "Codec test failed"; exit 1 }
@@ -225,7 +225,7 @@ H     : 2f9a5916cbf1fe643b2e8718556d9bea01ab55ef81ba330ef52bb0d7d4a8894d
 - max_depth=8 guard prevents unbounded nesting
 - Non-BMP key rejection added (ord(c) > 0xFFFF)
 - Negative test suite: nested int, non-BMP key, whitespace, padding, bad alphabet
-- stage_repo.ps1: relative leaf paths in SHA256MANIFEST.txt (no D:\workspace\... paths)
+- stage_repo.ps1: relative leaf paths in SHA256MANIFEST.txt (no absolute workstation paths)
 - SPEC.md: nested scope formally documented in S1.1
 
 ---

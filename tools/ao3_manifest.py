@@ -108,8 +108,9 @@ def verify_manifest(root: Path, manifest_path: Path, strict: bool = False) -> li
 def ssh_keygen() -> str:
     exe = os.environ.get("AO3_SSH_KEYGEN") or shutil.which("ssh-keygen")
     if not exe and os.name == "nt":
-        cand = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "OpenSSH" / "ssh-keygen.exe"
-        exe = str(cand) if cand.is_file() else None
+        sysroot = os.environ.get("SystemRoot")
+        cand = Path(sysroot) / "System32" / "OpenSSH" / "ssh-keygen.exe" if sysroot else None
+        exe = str(cand) if cand and cand.is_file() else None
     if not exe:
         raise RuntimeError("ssh-keygen not found (install OpenSSH 8.1+ or set AO3_SSH_KEYGEN)")
     return exe

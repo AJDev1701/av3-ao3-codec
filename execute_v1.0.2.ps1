@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-Set-Location "D:\workspace\av3-ao3-codec"
+Set-Location $PSScriptRoot
 
 # 1. ao3_codec.py — recursive validation + full 8-test suite
 $codecSource = @'
@@ -208,7 +208,7 @@ Write-Host "[2] SPEC.md written (UTF-8 No BOM)"
 # 3. stage_repo.ps1 — deterministic hash  file format, UTF-8 No BOM, lowercase
 $stageScript = @'
 $ErrorActionPreference = "Stop"
-Set-Location "D:\workspace\av3-ao3-codec"
+Set-Location $PSScriptRoot
 Write-Host "[*] Running codec self-test..."
 python ao3_codec.py
 if ($LASTEXITCODE -ne 0) { Write-Error "Codec test failed"; exit 1 }

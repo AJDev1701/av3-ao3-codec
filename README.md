@@ -4,7 +4,7 @@
 
 Deterministic byte-framing codec implementing the `AO3 Transport-Core Specification v1.0.2` for zero-drift, reproducible machine-to-machine data interchange. Features listed as deferred in `SPEC.md` (v1.1+) are not part of this release.
 
-**Release:** `v0.1.2` (repository hardening from `v0.1.1` plus a manifest fix, see `CHANGELOG.md`). The codec itself is unchanged and still implements AO3 Transport-Core v1.0.2.
+**Release:** `v0.1.3` (repository hardening from `v0.1.1`, a manifest fix in `v0.1.2` and path hygiene in `v0.1.3`; see `CHANGELOG.md`). The codec itself is unchanged and still implements AO3 Transport-Core v1.0.2.
 
 ## Claim Scope
 
@@ -37,7 +37,7 @@ Deterministic byte-framing codec implementing the `AO3 Transport-Core Specificat
 - **`tools/ao3_manifest.py`:** Manifest generation and verification, detached signing and signature verification. Standard library only.
 - **`SHA256MANIFEST.txt`, `SHA256MANIFEST.txt.sig`:** SHA-256 digests of every tracked file except these two, and the detached signature over the manifest.
 - **`.github/workflows/ci.yml`:** CI for every push and pull request.
-- **`execute_v1.0.2.ps1`, `patch_v1.0.2.ps1`:** Historical v1.0.2 patch scripts kept for the record. Do not run them; they rewrite repository files.
+- **`execute_v1.0.2.ps1`, `patch_v1.0.2.ps1`:** Historical v1.0.2 patch scripts kept for the record. Do not run them; they rewrite repository files. In `v0.1.3` their hard-coded workstation folder was replaced with `$PSScriptRoot`; nothing else in them changed.
 
 ## For Contributors
 Pull requests welcome (Inbound Gravity). The maintainer regenerates and re-signs the manifest when merging, so on pull requests CI reports manifest drift without failing. Every other check must pass.

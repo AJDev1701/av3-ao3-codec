@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3 (2026-12-01): Path hygiene
+
+- `execute_v1.0.2.ps1` and `patch_v1.0.2.ps1` no longer hard-code the maintainer's workstation folder;
+  they use `$PSScriptRoot`. Nothing else in these historical scripts changed.
+- `tools/ao3_manifest.py` no longer embeds a Windows drive path; it locates OpenSSH from `SystemRoot`.
+- Codec, specification, samples and benchmarks are unchanged.
+
 ## v0.1.2 (2026-12-01): Manifest fix
 
 - `SHA256MANIFEST.txt` in `v0.1.1` listed the wrong digest for `tests/test_stub.cpp`. The maintainer's local
