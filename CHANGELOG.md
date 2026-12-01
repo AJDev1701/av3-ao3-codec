@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.2 (2026-12-01): Manifest fix
+
+- `SHA256MANIFEST.txt` in `v0.1.1` listed the wrong digest for `tests/test_stub.cpp`. The maintainer's local
+  copy still had CRLF line endings, and the generator hashed local files. The committed file never changed.
+  CI caught it on the first run.
+- `tools/ao3_manifest.py generate` now hashes the committed (git index) bytes and warns when a local file
+  differs, so the manifest always matches a fresh checkout. New test: `IndexSource`.
+
 ## v0.1.1 (2026-12-01): Repository hardening
 
 The codec is unchanged: `ao3_codec.py` and `SPEC.md` still implement AO3 Transport-Core v1.0.2.

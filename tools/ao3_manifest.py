@@ -4,8 +4,10 @@ AO3 manifest and detached-signature tool (av3-ao3-codec v0.1.1).
 
 SHA-256 manifest
   generate     Write SHA256MANIFEST.txt for every git-tracked file except the
-               manifest and its signature. Format: "<sha256>  <path>" per line,
-               lowercase hex, sorted by path, UTF-8 without BOM, LF endings.
+               manifest and its signature, hashing the committed (index) bytes so
+               the result matches a fresh checkout on any OS. Warns if a local
+               file differs from its committed bytes. Format: "<sha256>  <path>"
+               per line, lowercase hex, sorted by path, UTF-8 without BOM, LF.
   verify       Check every listed file against its digest. --strict also fails
                if a tracked file is missing from the manifest (needs git).
 
@@ -46,9 +48,26 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_manifest(root: Path, files) -> str:
+def index_blob(root: Path, path: str) -> bytes:
+    """Bytes of `path` as staged in git (what a fresh checkout writes with eol=lf)."""
+    return subprocess.run(["git", "-C", str(root), "cat-file", "blob", f":{path}"],
+                          capture_output=True, check=True).stdout
+
+
+def build_manifest(root: Path, files, source: str = "worktree") -> str:
+    """source="worktree" hashes local files; source="index" hashes the staged git blobs."""
     paths = sorted({p for p in files if p not in EXCLUDED}, key=lambda p: p.encode("utf-8"))
-    return "".join(f"{sha256_file(root / p)}  {p}\n" for p in paths)
+    if source == "index":
+        digest = lambda p: hashlib.sha256(index_blob(root, p)).hexdigest()
+    else:
+        digest = lambda p: sha256_file(root / p)
+    return "".join(f"{digest(p)}  {p}\n" for p in paths)
+
+
+def worktree_drift(root: Path, files) -> list:
+    """Tracked files whose local bytes differ from their staged blob (e.g. CRLF leftovers)."""
+    return [p for p in sorted(files) if p not in EXCLUDED and (root / p).is_file()
+            and sha256_file(root / p) != hashlib.sha256(index_blob(root, p)).hexdigest()]
 
 
 def parse_manifest(text: str) -> dict:
@@ -162,8 +181,11 @@ def main(argv=None) -> int:
     root = Path(a.root).resolve()
 
     if a.cmd == "generate":
-        text = build_manifest(root, tracked_files(root))
+        files = tracked_files(root)
+        text = build_manifest(root, files, source="index")
         (root / MANIFEST).write_bytes(text.encode("utf-8"))
+        for p in worktree_drift(root, files):
+            print(f"WARNING: local {p} differs from its committed bytes; the manifest uses the committed bytes")
         print(f"{MANIFEST}: {len(text.splitlines())} entries, sha256 {hashlib.sha256(text.encode()).hexdigest()}")
         return 0
     if a.cmd == "verify":

@@ -4,7 +4,7 @@
 
 Deterministic byte-framing codec implementing the `AO3 Transport-Core Specification v1.0.2` for zero-drift, reproducible machine-to-machine data interchange. Features listed as deferred in `SPEC.md` (v1.1+) are not part of this release.
 
-**Release:** `v0.1.1` (repository hardening, see `CHANGELOG.md`). The codec itself is unchanged and still implements AO3 Transport-Core v1.0.2.
+**Release:** `v0.1.2` (repository hardening from `v0.1.1` plus a manifest fix, see `CHANGELOG.md`). The codec itself is unchanged and still implements AO3 Transport-Core v1.0.2.
 
 ## Claim Scope
 

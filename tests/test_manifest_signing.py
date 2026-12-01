@@ -4,7 +4,7 @@ Signing tests use a throwaway Ed25519 key created in a temp folder, so they run
 on any machine or pull request without access to the release key. They need
 OpenSSH 8.1+; outside CI they are skipped if ssh-keygen is missing.
 """
-import json, os, subprocess, sys, tempfile, unittest
+import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,6 +60,25 @@ class Manifest(unittest.TestCase):
     def test_malformed_line_is_rejected(self):
         with self.assertRaises(ValueError):
             m.parse_manifest("ABC  a.txt\n")
+
+
+@unittest.skipIf(shutil.which("git") is None, "git not available")
+class IndexSource(unittest.TestCase):
+    """generate must hash committed bytes, so a CRLF leftover in a local checkout cannot leak in."""
+
+    def test_index_bytes_win_over_local_crlf(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            git = lambda *a: subprocess.run(["git", "-C", td, *a], check=True, capture_output=True)
+            git("init", "-q")
+            (root / ".gitattributes").write_bytes(b"* text=auto eol=lf\n")
+            (root / "stub.cpp").write_bytes(b"// line one\n")
+            git("add", "-A")
+            (root / "stub.cpp").write_bytes(b"// line one\r\n")
+            text = m.build_manifest(root, m.tracked_files(root), source="index")
+            want = hashlib.sha256(b"// line one\n").hexdigest()
+            self.assertIn(f"{want}  stub.cpp", text)
+            self.assertEqual(m.worktree_drift(root, m.tracked_files(root)), ["stub.cpp"])
 
 
 @unittest.skipIf(KEYGEN is None, "ssh-keygen (OpenSSH 8.1+) not available")
