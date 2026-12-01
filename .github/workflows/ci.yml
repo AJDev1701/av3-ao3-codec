@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codec:
+    name: Round trip, benchmarks, hashes and signatures (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: AO3 self-test (T1-T8 from SPEC.md)
+        run: python ao3_codec.py
+
+      - name: Unit tests (round trip, tamper rejection, manifest, signing with a throwaway key)
+        run: python -m unittest discover -s tests -v
+
+      - name: Benchmarks are reproducible (regenerate and compare byte for byte)
+        run: python bench/run_benchmarks.py --check
+
+      - name: Release signature over SHA256MANIFEST.txt
+        run: python tools/ao3_manifest.py verify-sig
+
+      - name: Release manifest matches every tracked file
+        # Contributors cannot re-sign the manifest, so on pull requests this
+        # step reports drift without failing the run. Pushes must pass.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: |
+          python tools/ao3_manifest.py verify --strict
+          sha256sum -c SHA256MANIFEST.txt
+
+  testbench:
+    name: C++ reference testbench builds and passes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the flags documented in the source
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 -o av3_testbench_ci reference/av3_vpu_testbench.cpp
+      - name: Run
+        run: ./av3_testbench_ci

@@ -1,0 +1,109 @@
+{
+  "codec": "AO3 Transport-Core v1.0.2 (ao3_codec.py)",
+  "release": "av3-ao3-codec v0.1.1",
+  "method": "canonical JSON (RFC 8785 subset) -> unpadded Base64URL carrier -> decode -> compare",
+  "rows": [
+    {
+      "sample": "bench/samples/01_s4_parity_fixture.json",
+      "input_canonical_bytes": 98,
+      "input_sha256_H": "2f9a5916cbf1fe643b2e8718556d9bea01ab55ef81ba330ef52bb0d7d4a8894d",
+      "output_carrier_bytes": 131,
+      "output_carrier_sha256": "6eb395121a5ab8a1b95f4be25645da5aa42999c72f75ef189558bf2371cad39e",
+      "expansion_ratio": "1.3367",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    },
+    {
+      "sample": "bench/samples/02_t2_nested_directive.json",
+      "input_canonical_bytes": 69,
+      "input_sha256_H": "f575ebfd6ed30cd12199ab232d5805ec5f9b84462f4ca2e6f16adcccae213aa5",
+      "output_carrier_bytes": 92,
+      "output_carrier_sha256": "e0d0dac7f1950a74b58d31ebfaab83bcafb7377cbeb29e2bd3036e0ef195df42",
+      "expansion_ratio": "1.3333",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    },
+    {
+      "sample": "bench/samples/03_usc_ao3_state_sync_record.json",
+      "input_canonical_bytes": 327,
+      "input_sha256_H": "a1a10c7ad4efe218e9682e57231a45b958e0b1edcf1f2c53bc418ff5a86a6ecb",
+      "output_carrier_bytes": 436,
+      "output_carrier_sha256": "ca9a284cee9fbe228ae2ff9e516cb008d1001306b24e98bc20ffa78c86d66bef",
+      "expansion_ratio": "1.3333",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    },
+    {
+      "sample": "bench/samples/04_gusf_bounce_back_message.json",
+      "input_canonical_bytes": 821,
+      "input_sha256_H": "6a79fd0e50efb894a026a7fe31273413dfdfb4596a763a45d0e1ec735af18428",
+      "output_carrier_bytes": 1095,
+      "output_carrier_sha256": "31dafd5165157e03724168434a75836e209ada74e39bb4963e37565fd6843444",
+      "expansion_ratio": "1.3337",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    },
+    {
+      "sample": "bench/samples/05_spec_v1_0_2_document.json",
+      "input_canonical_bytes": 2364,
+      "input_sha256_H": "24052986f2fa65a436141962e5d1a4212f3b2b94626794c5805137b8309d7d75",
+      "output_carrier_bytes": 3152,
+      "output_carrier_sha256": "4ba8f7a342ec7f4f2316f430064f3be2d6585b7adf9cbb969e85ed0a9c057c29",
+      "expansion_ratio": "1.3333",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    },
+    {
+      "sample": "bench/samples/06_multilingual_bmp_text.json",
+      "input_canonical_bytes": 414,
+      "input_sha256_H": "af1f6c88efffdda6b55757911a75058b05b39c589ca7b39e734472661a2a350c",
+      "output_carrier_bytes": 552,
+      "output_carrier_sha256": "e289922d1b76aac5b309fac9c0d496b87a4baf0897679313fc8b4b797c96d698",
+      "expansion_ratio": "1.3333",
+      "round_trip": "PASS",
+      "checks": {
+        "verify_envelope": true,
+        "decoded_bytes_equal_canonical": true,
+        "decoded_json_equals_input": true,
+        "recanonicalize_idempotent": true,
+        "carrier_length_is_ceil_4n_over_3": true
+      }
+    }
+  ],
+  "totals": {
+    "input_canonical_bytes": 4093,
+    "output_carrier_bytes": 5458,
+    "expansion_ratio": "1.3335",
+    "round_trip": "PASS"
+  }
+}

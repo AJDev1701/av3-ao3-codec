@@ -20,3 +20,6 @@ SHA256MANIFEST_*.txt
 .idea/
 *.DS_Store
 Thumbs.db
+
+# CI build output
+av3_testbench_ci

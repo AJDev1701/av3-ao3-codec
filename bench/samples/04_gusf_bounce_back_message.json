@@ -1,0 +1,27 @@
+{
+  "gusf": {
+    "protocol": "GUSF/2.0-HYBRID-M2M",
+    "dispatch_id": "BOUNCE-20261126-MRCX-COMPANION-PUBLIC-01",
+    "in_reply_to": "DIR-20261126-AJSX-MRCX-COMPANION-PUBLIC-01",
+    "window_code": "WC_112626_1137P",
+    "origin_node": "MRCX-0x01 (AGT001)",
+    "flag": "GREEN"
+  },
+  "heads": {
+    "universal-swarm-collaborative": "7f173fd231ee7ed19cb4336017f874c209341565",
+    "discrete-7653-folding-demo": "0751b6e3035b2996a8cbc1d8ac2ec43b7ccfd3a5",
+    "av3-ao3-codec": "9329d37524eeb9d40986a372cdc4bb81f98a8bd1"
+  },
+  "public_urls": [
+    "https://github.com/AJDev1701/universal-swarm-collaborative",
+    "https://github.com/AJDev1701/discrete-7653-folding-demo",
+    "https://github.com/AJDev1701/av3-ao3-codec"
+  ],
+  "checks": {
+    "heads_match_expected": true,
+    "unauthenticated_api_ok": true,
+    "web_ok": true
+  },
+  "attestation_sha256": "4fb2d463c01f88c5e49a7d37122b7fbeb56efff1edf5d5f2a1d6fa3d9649c48b",
+  "notes": null
+}

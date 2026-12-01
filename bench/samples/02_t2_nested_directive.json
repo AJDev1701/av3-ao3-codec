@@ -1,0 +1,10 @@
+{
+  "directive": {
+    "assigned": [
+      "CPLX",
+      "GRKX"
+    ],
+    "enabled": true
+  },
+  "meta": null
+}

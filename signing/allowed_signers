@@ -1,0 +1,3 @@
+# av3-ao3-codec release signing key. Format: ssh-keygen(1) ALLOWED SIGNERS.
+# Fingerprint: SHA256:/dRJ0A6u9yys/KAjj6jpOtMUmr0OarKIxqlO3QMdfrk
+AJDev1701 namespaces="ao3-manifest,ao3-envelope" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFItrubJb6oVvHzp8D6+s/EfJAfYtD1z+NRdRMBKLFsi

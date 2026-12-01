@@ -1,0 +1,4 @@
+# Same bytes on every checkout, so SHA256MANIFEST.txt verifies on Windows too.
+* text=auto eol=lf
+*.exe binary
+*.sig binary
